@@ -1,0 +1,990 @@
+
+:root {
+  /* Colores principales */
+  --navy:       #050e1f;   /* Fondo oscuro principal */
+  --navy2:      #0a1a35;   /* Fondo secundario (secciones alternas) */
+  --blue:       #1a4fd6;   /* Azul principal (botones, acentos) */
+  --blue-light: #3d70f5;   /* Azul hover */
+  --cyan:       #00d4ff;   /* Cian de acento (títulos, bordes) */
+  --white:      #f4f6ff;   /* Texto principal */
+  --gray:       #8a93b0;   /* Texto secundario / subtítulos */
+  --card-bg:    #0d1e3d;   /* Fondo de tarjetas */
+  --border:     rgba(0, 212, 255, 0.15); /* Borde sutil cian */
+}
+
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box; /* Incluye padding y border en el ancho total */
+}
+
+html {
+  scroll-behavior: smooth; /* Desplazamiento suave al hacer clic en enlaces */
+}
+
+body {
+  background: var(--navy);
+  color: var(--white);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 16px;
+  line-height: 1.7;
+  overflow-x: hidden; /* Evita scroll horizontal no deseado */
+}
+
+#navbar {
+  position: fixed;      /* Se queda fija al hacer scroll */
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;        /* Por encima de todo el contenido */
+  padding: 18px 0;
+  transition: background 0.35s, padding 0.35s, box-shadow 0.35s;
+}
+
+#navbar.scrolled {
+  background: rgba(5, 14, 31, 0.96);
+  padding: 10px 0;
+  box-shadow: 0 2px 30px rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(12px); /* Efecto de desenfoque de fondo */
+}
+
+.nav-brand {
+  font-family: 'Syne', sans-serif;
+  font-weight: 800;
+  font-size: 1.4rem;
+  letter-spacing: 0.04em;
+  color: var(--white);
+  text-decoration: none;
+}
+
+.nav-brand span {
+  color: var(--cyan); /* La parte "US" del logo en cian */
+}
+
+/* Botón hamburguesa en móvil */
+.navbar-toggler {
+  border: 1px solid var(--border);
+  color: var(--cyan);
+}
+
+.navbar-toggler-icon {
+  filter: invert(1); 
+}
+.nav-link {
+  font-size: 0.85rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--gray) !important;
+  padding: 6px 14px !important;
+  transition: color 0.2s;
+}
+
+.nav-link:hover,
+.nav-link.active {
+  color: var(--cyan) !important; /* Color activo al hacer hover o scroll */
+}
+
+/* Botón CTA del navbar (Contacto) */
+.nav-cta {
+  background: var(--blue);
+  color: var(--white) !important;
+  border-radius: 4px;
+  padding: 7px 18px !important;
+}
+
+.nav-cta:hover {
+  background: var(--blue-light);
+}
+
+
+#hero {
+  min-height: 100vh;          /* Ocupa al menos toda la ventana */
+  display: flex;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+  padding: 120px 0 80px;      /* Padding superior mayor por el navbar fijo */
+}
+
+/* Grilla decorativa de fondo (líneas cian muy suaves) */
+.hero-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(0, 212, 255, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 212, 255, 0.06) 1px, transparent 1px);
+  background-size: 60px 60px;
+  pointer-events: none; /* No bloquea clics */
+}
+
+/* Efecto de luz / resplandor (izquierda superior) */
+.hero-glow {
+  position: absolute;
+  top: -10%;
+  left: -10%;
+  width: 70%;
+  height: 70%;
+  background: radial-gradient(ellipse at center, rgba(26, 79, 214, 0.35) 0%, transparent 65%);
+  pointer-events: none;
+}
+
+/* Efecto de luz secundario (derecha inferior) */
+.hero-glow2 {
+  position: absolute;
+  bottom: -20%;
+  right: -10%;
+  width: 50%;
+  height: 60%;
+  background: radial-gradient(ellipse at center, rgba(0, 212, 255, 0.15) 0%, transparent 65%);
+  pointer-events: none;
+}
+
+/* Etiqueta pequeña encima del título */
+.hero-tag {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--cyan);
+  border: 1px solid rgba(0, 212, 255, 0.3);
+  border-radius: 99px;
+  padding: 4px 14px;
+  margin-bottom: 24px;
+}
+
+/* Título principal */
+.hero-title {
+  font-family: 'Syne', sans-serif;
+  font-weight: 800;
+  font-size: clamp(2.8rem, 7vw, 5.5rem);
+  line-height: 1.05;
+  margin-bottom: 24px;
+}
+
+.hero-title .accent {
+  color: var(--cyan); 
+}
+
+/* Subtítulo del hero */
+.hero-sub {
+  font-size: 1.1rem;
+  color: var(--gray);
+  max-width: 520px;
+  margin-bottom: 40px;
+  font-weight: 300;
+}
+
+
+.btn-primary-custom {
+  background: var(--blue);
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  padding: 14px 32px;
+  font-family: 'Syne', sans-serif;
+  font-weight: 700;
+  font-size: 0.9rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  text-decoration: none;
+  display: inline-block;
+  transition: background 0.2s, transform 0.15s;
+}
+
+.btn-primary-custom:hover {
+  background: var(--blue-light);
+  transform: translateY(-2px); /* Efecto de elevación */
+  color: #fff;
+}
+
+/* Botón secundario (solo borde) */
+.btn-outline-custom {
+  border: 1px solid var(--blue-light);
+  color: var(--blue-light);
+  border-radius: 4px;
+  padding: 14px 32px;
+  font-family: 'Syne', sans-serif;
+  font-weight: 600;
+  font-size: 0.9rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  text-decoration: none;
+  display: inline-block;
+  transition: border-color 0.2s, color 0.2s;
+}
+
+.btn-outline-custom:hover {
+  border-color: var(--gray);
+  color: var(--gray);
+}
+
+/* Fila de estadísticas (42 integrantes, 18 proyectos...) */
+.stats-row {
+  display: flex;
+  gap: 40px;
+  margin-top: 56px;
+  flex-wrap: wrap;
+  color: var(--gray);
+}
+
+.stat-item .num {
+  font-family: 'Syne', sans-serif;
+  font-size: 2.4rem;
+  font-weight: 800;
+  color: var(--gray);
+  line-height: 1;
+}
+
+.stat-item .lbl {
+  font-size: 0.78rem;
+  color: var(--gray);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  margin-top: 4px;
+}
+
+/* Tarjetas de líneas de investigación (columna derecha del hero) */
+.hex-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 24px;
+  margin-bottom: 16px;
+  transition: border-color 0.3s;
+}
+
+.hex-card:hover {
+  border-color: rgba(219, 228, 230, 0.4);
+}
+
+.hex-icon {
+  width: 40px;
+  height: 40px;
+  background: rgba(201, 204, 212, 0.3);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--cyan);
+  font-size: 1.1rem;
+  margin-bottom: 12px;
+}
+
+.hex-title {
+  font-family: 'Syne', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 700;
+  margin-bottom: 4px;
+  color: var(--white);
+}
+
+.hex-sub {
+  font-size: 0.8rem;
+  color: var(--white);
+}
+
+
+/* ============================================================
+   5. ESTILOS BASE DE SECCIONES
+   Aplicados a todas las secciones del sitio.
+============================================================ */
+section {
+  padding: 100px 0; /* Espaciado vertical generoso */
+}
+
+/* Etiqueta pequeña encima del título de sección */
+.sec-tag {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--cyan);
+  margin-bottom: 12px;
+  display: block;
+}
+
+/* Título principal de sección */
+.sec-title {
+  font-family: 'Syne', sans-serif;
+  font-weight: 800;
+  font-size: clamp(2rem, 4vw, 3rem);
+  line-height: 1.1;
+  margin-bottom: 20px;
+  color: var(--white);
+}
+
+/* Descripción debajo del título */
+.sec-desc {
+  color: var(--white);
+  max-width: 560px;
+  font-weight: 300;
+}
+
+/* Línea decorativa debajo del título */
+.divider {
+  width: 48px;
+  height: 3px;
+  background: var(--cyan);
+  margin: 20px 0;
+}
+
+
+/* ============================================================
+   5. SECCIÓN "SOBRE EL SEMILLERO"
+============================================================ */
+#sobre {
+  background: var(--navy2); /* Fondo alterno */
+}
+
+/* Tarjetas de misión, visión y objetivos */
+.mision-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 32px;
+  height: 100%; /* Todas la misma altura en la fila */
+  transition: transform 0.25s, border-color 0.25s;
+}
+
+.mision-card:hover {
+  transform: translateY(-4px); /* Levitar al pasar el cursor */
+  border-color: rgba(0, 212, 255, 0.4);
+}
+
+.mision-icon {
+  font-size: 1.6rem;
+  color: var(--cyan);
+  margin-bottom: 16px;
+}
+
+.mision-card h4 {
+  font-family: 'Syne', sans-serif;
+  font-weight: 700;
+  font-size: 1.1rem;
+  margin-bottom: 10px;
+  color: var(--white);
+}
+
+.mision-card p {
+  font-size: 0.9rem;
+  color: var(--gray);
+}
+
+/* Píldoras de líneas de investigación */
+.linea-badge {
+  display: inline-block;
+  background: rgba(26, 79, 214, 0.25);
+  border: 1px solid rgba(26, 79, 214, 0.4);
+  color: #7aa4ff;
+  border-radius: 4px;
+  padding: 5px 14px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  margin: 4px;
+}
+
+
+/* ============================================================
+   6. SECCIÓN "EVENTOS"
+============================================================ */
+.event-card {
+  background: var(--card-bg);
+  border: 1px solid var(--blue-light);
+  border-radius: 12px;
+  overflow: hidden; /* Recorta el contenido que sobresale */
+  transition: transform 0.25s, border-color 0.25s;
+  height: 100%;
+  color: var(--white);
+}
+
+.event-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(0, 212, 255, 0.35);
+}
+
+/* Cabecera de la tarjeta de evento (con fecha) */
+.event-head {
+  background: linear-gradient(135deg, var(--blue), #0a2a7a);
+  padding: 20px 24px;
+}
+
+/* Número del día del evento (grande) */
+.event-date {
+  font-family: 'Syne', sans-serif;
+  font-size: 2rem;
+  font-weight: 800;
+  line-height: 1;
+  color: #fff;
+}
+
+/* Mes del evento */
+.event-month {
+  font-size: 0.8rem;
+  color: rgba(255, 255, 255, 0.6);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* Cuerpo de la tarjeta de evento */
+.event-body {
+  padding: 20px 24px;
+}
+
+.event-body h5 {
+  font-family: 'Syne', sans-serif;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.event-body p {
+  font-size: 0.88rem;
+  color: var(--gray);
+  margin-bottom: 12px;
+}
+
+/* Metadatos del evento (lugar, hora) */
+.event-meta {
+  font-size: 0.78rem;
+  color: rgba(0, 212, 255, 0.7);
+}
+
+.event-meta i {
+  margin-right: 5px;
+}
+
+
+/* ============================================================
+   7. SECCIÓN "EQUIPOS DE TRABAJO"
+============================================================ */
+#equipos {
+  background: var(--navy2);
+  color: var(--white);
+}
+
+/* Contenedor de cada grupo/equipo */
+.team-group {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 28px;
+  margin-bottom: 24px;
+}
+
+.team-group-title {
+  font-family: 'Syne', sans-serif;
+  font-weight: 700;
+  font-size: 1.1rem;
+  margin-bottom: 6px;
+  color: var(--white);
+}
+
+.team-group-desc {
+  font-size: 0.85rem;
+  color: var(--gray);
+  margin-bottom: 20px;
+}
+
+/* Tarjeta individual de un integrante */
+.member-card {
+  text-align: center;
+}
+
+/* Avatar circular con iniciales */
+.member-avatar {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  margin: 0 auto 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Syne', sans-serif;
+  font-weight: 800;
+  font-size: 1.2rem;
+  border: 2px solid var(--border);
+}
+
+.member-card .name {
+  font-size: 0.88rem;
+  font-weight: 600;
+  font-family: 'Syne', sans-serif;
+}
+
+.member-card .role {
+  font-size: 0.75rem;
+  color: var(--cyan);
+}
+
+
+/* ============================================================
+   8. SECCIÓN "RESULTADOS DE INVESTIGACIÓN"
+============================================================ */
+.result-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 28px;
+  height: 100%;
+  transition: transform 0.25s, border-color 0.25s;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Línea vertical cian a la izquierda de cada tarjeta */
+.result-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 3px;
+  height: 100%;
+  background: var(--cyan);
+}
+
+.result-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(7, 81, 96, 0.4);
+}
+
+.result-year {
+  font-size: 0.75rem;
+  color: var(--cyan);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+
+.result-card h5 {
+  font-family: 'Syne', sans-serif;
+  font-weight: 700;
+  margin-bottom: 10px;
+  font-size: 1rem;
+  color: var(--cyan);
+}
+
+.result-card p {
+  font-size: 0.85rem;
+  color: var(--white);
+}
+
+/* Badges de estado del proyecto */
+.result-badge {
+  display: inline-block;
+  font-size: 0.72rem;
+  padding: 3px 10px;
+  border-radius: 99px;
+  margin-top: 12px;
+  font-weight: 600;
+}
+
+/* Proyecto finalizado (verde) */
+.rb-done {
+  background: rgba(0, 200, 100, 0.15);
+  color: #00c864;
+  border: 1px solid rgba(0, 200, 100, 0.2);
+}
+
+/* Proyecto en curso (cian) */
+.rb-progress {
+  background: rgba(0, 212, 255, 0.12);
+  color: var(--cyan);
+  border: 1px solid rgba(0, 212, 255, 0.2);
+}
+
+
+/* ============================================================
+   9. SECCIÓN "PRODUCTOS ACADÉMICOS"
+============================================================ */
+#productos {
+  background: var(--navy2);
+}
+
+/* Fila de cada producto (libro, artículo, ponencia) */
+.product-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--white);
+  transition: padding-left 0.2s; /* Efecto sutil al hover */
+}
+
+.product-row:last-child {
+  border-bottom: none;
+}
+
+.product-row:hover {
+  padding-left: 8px; /* Se desplaza levemente a la derecha */
+}
+
+/* Ícono del tipo de producto */
+.prod-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.8rem;
+  font-weight: 700;
+  font-family: 'Syne', sans-serif;
+  flex-shrink: 0; /* No se comprime */
+}
+
+/* Colores por tipo de producto */
+.pi-pdf { background: rgba(220,50,50,.2);   color: #ff6b6b; border: 1px solid rgba(220,50,50,.25); }
+.pi-art { background: rgba(26,79,214,.2);   color: #7aa4ff; border: 1px solid rgba(26,79,214,.25); }
+.pi-pon { background: rgba(0,180,120,.2);   color: #00c896; border: 1px solid rgba(0,180,120,.25); }
+
+.prod-info {
+  flex: 1; /* Ocupa el espacio restante */
+}
+
+.prod-info .title {
+  font-weight: 600;
+  font-size: 0.95rem;
+  font-family: 'Syne', sans-serif;
+  color: var(--white);
+}
+
+.prod-info .meta {
+  font-size: 0.78rem;
+  color: var(--gray);
+}
+
+/* Botón de descarga / enlace */
+.prod-btn {
+  font-size: 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 6px 14px;
+  color: var(--gray);
+  background: transparent;
+  cursor: pointer;
+  transition: border-color 0.2s, color 0.2s;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.prod-btn:hover {
+  border-color: var(--cyan);
+  color: var(--cyan);
+}
+
+
+/* ============================================================
+   10. SECCIÓN "GALERÍA" Y LIGHTBOX
+============================================================ */
+
+/* Grid de imágenes con layout asimétrico */
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+
+.gallery-item img{
+ width:100%;
+ height:100%;
+ object-fit:cover;
+ display:block;
+}
+
+/* Imagen que ocupa 2 columnas horizontalmente */
+.gallery-item.wide {
+  grid-column: span 2;
+}
+
+.gallery-item.tall {
+  grid-row: span 2;
+}
+.gal-bg {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Syne', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: rgba(43, 40, 40, 0.5);
+  transition: transform 0.4s;
+}
+
+/* Zoom suave al hacer hover */
+.gallery-item:hover .gal-bg {
+  transform: scale(1.06);
+}
+
+/* Capa oscura sobre la imagen al hover */
+.gal-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.3s;
+}
+
+.gal-overlay i {
+  color: #fff;
+  font-size: 1.5rem;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.gallery-item:hover .gal-overlay {
+  background: rgba(0, 212, 255, 0.25);
+}
+
+.gallery-item:hover .gal-overlay i {
+  opacity: 1;
+}
+
+/* ── Lightbox (ventana emergente de imagen ampliada) ── */
+#lb-overlay {
+  display: none;
+  position: fixed;   /* Cubre toda la pantalla */
+  inset: 0;
+  background: rgba(0, 0, 0, 0.92);
+  z-index: 9999;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+}
+
+/* Clase que activa el lightbox (añadida desde JS) */
+#lb-overlay.open {
+  display: flex;
+}
+
+#lb-caption {
+  color: var(--gray);
+  font-size: 0.85rem;
+  margin-top: 12px;
+}
+
+/* Botón de cerrar el lightbox */
+#lb-close {
+  position: absolute;
+  top: 24px;
+  right: 32px;
+  background: none;
+  border: none;
+  color: #fff;
+  font-size: 2rem;
+  cursor: pointer;
+  line-height: 1;
+}
+
+/* Imagen ampliada dentro del lightbox */
+#lb-img {
+  max-width: 90vw;
+  max-height: 80vh;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+}
+
+
+/* ============================================================
+   11. SECCIÓN "CONTACTO"
+============================================================ */
+
+/* Campos del formulario */
+.contact-form .form-control,
+.contact-form .form-select {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  color: var(--gray);
+  border-radius: 6px;
+  padding: 12px 16px;
+  font-size: 0.9rem;
+  transition: border-color 0.2s;
+}
+
+.contact-form .form-control:focus,
+.contact-form .form-select:focus {
+  background: var(--card-bg);
+  border-color: var(--cyan); /* Borde cian al enfocar */
+  color: var(--grey);
+  box-shadow: none;
+}
+
+.contact-form .form-control::placeholder {
+  color: var(--gray);
+}
+
+.contact-form label {
+  font-size: 0.82rem;
+  color: var(--gray);
+  margin-bottom: 6px;
+  display: block;
+}
+
+/* Ítems de información de contacto (correo, ubicación, etc.) */
+.contact-info-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+/* Ícono circular de cada dato de contacto */
+.ci-icon {
+  width: 38px;
+  height: 38px;
+  background: rgba(0, 212, 255, 0.1);
+  border: 1px solid rgba(0, 212, 255, 0.2);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--cyan);
+  flex-shrink: 0;
+  font-size: 0.9rem;
+}
+
+.ci-text .ci-label {
+  font-size: 0.75rem;
+  color: var(--gray);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.ci-text .ci-val {
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+/* Iconos de redes sociales */
+.social-links a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--gray);
+  font-size: 0.95rem;
+  text-decoration: none;
+  margin-right: 8px;
+  transition: border-color 0.2s, color 0.2s;
+}
+
+.social-links a:hover {
+  border-color: var(--cyan);
+  color: var(--cyan);
+}
+
+
+/* ============================================================
+   12. FOOTER
+============================================================ */
+footer {
+  background: var(--navy2);
+  border-top: 1px solid var(--border);
+  padding: 32px 0;
+  text-align: center;
+}
+
+footer .brand {
+  font-family: 'Syne', sans-serif;
+  font-weight: 800;
+  font-size: 1.2rem;
+  margin-bottom: 6px;
+}
+
+footer .brand span {
+  color: var(--cyan);
+}
+
+footer p {
+  font-size: 0.8rem;
+  color: var(--gray);
+}
+
+
+/* ============================================================
+   13. BOTÓN SCROLL-TO-TOP
+   Aparece cuando el usuario ha bajado 400px (controlado por JS).
+============================================================ */
+#scroll-top {
+  position: fixed;
+  bottom: 28px;
+  right: 28px;
+  width: 42px;
+  height: 42px;
+  background: var(--blue);
+  border: none;
+  border-radius: 8px;
+  color: #fff;
+  font-size: 1rem;
+  cursor: pointer;
+  z-index: 999;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.3s, transform 0.3s;
+}
+
+/* Visible cuando el usuario ha hecho scroll (clase añadida por JS) */
+#scroll-top.visible {
+  opacity: 1;
+  transform: none;
+}
+
+
+/* ============================================================
+   14. MEDIA QUERIES (Diseño responsive / mobile-first)
+   Bootstrap maneja la mayoría del responsive.
+   Aquí se ajustan los elementos personalizados.
+============================================================ */
+
+/* Pantallas pequeñas (móviles, máximo 768px) */
+@media (max-width: 768px) {
+  /* La galería pasa a 2 columnas en móvil */
+  .gallery-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  /* Las imágenes wide y tall pierden su expansión */
+  .gallery-item.wide {
+    grid-column: span 1;
+  }
+
+  .gallery-item.tall {
+    grid-row: span 1;
+  }
+
+  /* Las estadísticas del hero se juntan más */
+  .stats-row {
+    gap: 24px;
+  }
+
+  /* Los botones del hero se apilan verticalmente */
+  .d-flex.flex-wrap.gap-3 {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+/* Pantallas muy pequeñas (máximo 480px) */
+@media (max-width: 480px) {
+  .stats-row {
+    gap: 16px;
+  }
+
+  .stat-item .num {
+    font-size: 1.8rem;
+  }
+
+  section {
+    padding: 70px 0;
+  }
+}
